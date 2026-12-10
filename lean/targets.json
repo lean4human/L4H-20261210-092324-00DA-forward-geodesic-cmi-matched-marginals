@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-092324-00DA-forward-geodesic-cmi-matched-marginals",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that there is a single sequence $(R_n,S_n)_{n\\in\\mathbb N}$ of pairs of faithful three-qubit density states on $ABC$ with the following properties. For every $n$, the $AB$ marginals agree within the pair, both $B$ marginals are $I_B/2$, and both states have $AC$ marginal $I_{AC}/4$ and $BC$ marginal $I_{BC}/4$. The common $AB$ marginal may vary with $n$. The trace distances $T(R_n,S_n)=\\tfrac12\\|R_n-S_n\\|_1$ tend to zero from above, meaning that they tend to zero and are eventually strictly positive.\n\nFor every fixed $t\\in(0,1]$, the same sequence satisfies\n$$\nI^{\\mathrm{os}}_{t,I_C/2}(R_n)-I^{\\mathrm{os}}_{t,I_C/2}(S_n)\\longrightarrow \\log 2,\\qquad\nI^{\\mathrm{ts}}_t(R_n)-I^{\\mathrm{ts}}_t(S_n)\\longrightarrow \\log 2.\n$$\nThe one-sided expression uses the fixed reference $I_C/2$. The two-sided expression uses the actual $C$ marginal of its own input.",
+          "title": "Forward geodesic conditional mutual information with matching two-body marginals",
+          "value": "Even exact agreement of all two-body marginals within each pair allows a persistent forward CMI gap at vanishing trace distance. The one common sequence tests every positive interpolation parameter, including the Belavkin–Staszewski endpoint."
+        },
+        "zh": {
+          "statement": "证明存在同一个三量子比特态对序列 $(R_n,S_n)_{n\\in\\mathbb N}$，其中各态都是 $ABC$ 上的忠实密度态。对每个 $n$，两态的 $AB$ 边缘态相同，$B$ 边缘态均为 $I_B/2$，$AC$ 边缘态均为 $I_{AC}/4$，$BC$ 边缘态均为 $I_{BC}/4$。共同的 $AB$ 边缘态可随 $n$ 变化。迹距离 $T(R_n,S_n)=\\tfrac12\\|R_n-S_n\\|_1$ 从正侧趋于零，即趋于零且从某项起严格为正。\n\n对每个固定的 $t\\in(0,1]$，同一个序列满足\n$$\nI^{\\mathrm{os}}_{t,I_C/2}(R_n)-I^{\\mathrm{os}}_{t,I_C/2}(S_n)\\longrightarrow \\log 2,\\qquad\nI^{\\mathrm{ts}}_t(R_n)-I^{\\mathrm{ts}}_t(S_n)\\longrightarrow \\log 2.\n$$\n单侧量使用固定参考态 $I_C/2$。双侧量对每个输入使用该输入自身的 $C$ 边缘态。",
+          "title": "两体边缘态匹配时的正向测地条件互信息",
+          "value": "即使每对态的所有两体边缘态完全一致，迹距离趋于零时仍可保留正向条件互信息差。同一个序列适用于所有正插值参数，包括 Belavkin–Staszewski 端点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ángela Capel",
+          "Pablo Costa Rico"
+        ],
+        "locator": "§12.1, Open problems item 6 (first clause), p. 110, asks whether fixing the conditioning marginal restores continuity for some positive t. TrureTuring #32416 specifies this entry’s stronger matched-marginal target.",
+        "path": "README.md",
+        "prior_credit": "Capel and Costa Rico pose the fixed-conditioning-marginal question. Their Theorem 10.16 together with Proposition 4.3(iii) already implies that fixing B does not restore a uniform trace-distance modulus for either forward orientation at any fixed positive t. Issue #32416 registers the stronger matched-marginal question. The cited TrureTuring theorem proves that stronger statement with one sequence for both orientations and every fixed positive t.",
+        "revision": "7ab04ff3d558e5d69b7e07bfa65c5b3f6bf9ccdd",
+        "sha256": "e0ae01f46faf62d2419ead6b9f6aa0b27aaf11364dca02f606f4561bca208f5b"
+      },
+      "state": "preparing",
+      "target_digest": "91ac1f048d499ae0ab4ed9e0ca6039088586cbe0bdb250d00b7e951db68023b7"
+    }
+  }
 }
