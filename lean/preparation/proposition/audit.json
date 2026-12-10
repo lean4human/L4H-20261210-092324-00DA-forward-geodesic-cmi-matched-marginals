@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index starts at zero in Lean. Every early term is subject to the state conditions, while the convergence obligations constrain the tails.",
+      "clause": "faithful-sequence",
+      "conclusion": "The existential witnesses are functions to complex matrices on three qubits. The positive definiteness and trace conditions are explicit obligations on their values.",
+      "definitions": "A faithful density matrix is positive definite and trace one on a tensor product of three copies of the two-dimensional complex space.",
+      "dependencies": "The matrix carrier uses ((Fin 2 × Fin 2) × Fin 2). Positive definiteness uses the complex matrix order and normalization uses Matrix.trace.",
+      "hypotheses": "Both sequences satisfy positive definiteness and normalization at every index. The two conjuncts apply to both matrices throughout the sequence.",
+      "nonvacuity": "The registered A, B and C factors each have dimension two. The fixed result supplies two normalized faithful density states at every natural index.",
+      "quantifiers": "One existential choice of two sequences precedes all index and parameter quantifiers. Their values at each common natural index form the pair.",
+      "scope_and_credit": "The single faithful pair sequence is part of TrureTuring registration #32416. The motivating fixed-B question is at Capel and Costa Rico §12.1 item 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equations hold even at index zero. Tracing the fixed BC state over B gives the maximally mixed C reference used by both orientations on these witnesses.",
+      "clause": "matched-and-fixed-marginals",
+      "conclusion": "The target preserves every equality and value. Its AB equality has the same index on both sides and permits the shared marginal to vary along the sequence.",
+      "definitions": "The B identity is scaled by one half and each two-qubit identity by one quarter. AC and BC refer to the two indicated tensor factors after reindexing.",
+      "dependencies": "AB traces out C, and B then traces out A from AB. AC traces out B after swapping the last two labels, and BC traces out A after reassociation.",
+      "hypotheses": "Each pair shares its AB reduction. The B reductions of both states are maximally mixed, and their AC and BC reductions are also maximally mixed.",
+      "nonvacuity": "The marginal constraints are compatible with full rank and trace one. The maximally mixed three-qubit state illustrates consistency and the fixed theorem supplies the required pairs.",
+      "quantifiers": "For each index the AB reductions agree within that pair, while the stated B, AC and BC values are each required for R and for S at all indices.",
+      "scope_and_credit": "Fixed AC and BC and matched AB are restrictions from #32416. The paper supplies the motivating fixed-conditioning-marginal question and the forward definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The puncture is on the positive side. Finitely many zero terms are compatible with this filter and with the manuscript’s eventual wording.",
+      "clause": "trace-distance",
+      "conclusion": "The right neighborhood filter at zero expresses convergence together with eventual membership in the strictly positive reals.",
+      "definitions": "The trace distance is one half the trace norm of R minus S. That norm is the trace of the positive square root of Δ conjugate-transpose times Δ.",
+      "dependencies": "ccrTraceDistance takes the real part of the trace of the matrix square root and divides by two. The limit uses atTop and the right neighborhood of zero.",
+      "hypotheses": "Each distance is computed from the same faithful matrix pair that satisfies normalization and the marginal equalities.",
+      "nonvacuity": "The fixed theorem supplies the right-hand convergence field for its explicit faithful pairs, which in particular witnesses eventually distinct matrices.",
+      "quantifiers": "The trace distance is evaluated at the shared sequence index. Convergence to zero and strict positivity are required along its tail.",
+      "scope_and_credit": "Positive trace-distance convergence belongs to the #32416 registered pair construction. A modulus tending to zero would force its signed gaps to vanish.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The t = 1 Belavkin–Staszewski endpoint is included. The t = 0 Umegaki endpoint is excluded and no uniform convergence in t is required.",
+      "clause": "common-parameter-and-gaps",
+      "conclusion": "Each gap has R as the minuend and S as the subtrahend, and each tends to the natural logarithm of two. Both limits use the ordinary neighborhood filter.",
+      "definitions": "The one-sided CMI uses the fixed I_C/2 at both inputs. The two-sided CMI is evaluated at each input with that input’s own C reduction.",
+      "dependencies": "The displayed limits use ccrOneSidedCMI with ccrMixedBit, ccrTwoSidedCMI with its input-dependent reference, and Real.log 2.",
+      "hypotheses": "The previously chosen faithful, normalized sequences satisfy all four marginal conditions and have eventually positive trace distances tending to zero.",
+      "nonvacuity": "The t range includes one and every positive interior parameter. The fixed theorem explicitly quantifies over this range after choosing the pair sequence.",
+      "quantifiers": "The same R and S are chosen once, and then each real parameter satisfying 0 < t ≤ 1 has both pointwise sequence limits.",
+      "scope_and_credit": "Equation (357) gives the two forward orientations. Registration #32416 supplies the common sequence and signed limits, proved by the fixed TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The matrix trace norm extends to every difference matrix, including the zero difference. The separate convergence obligation imposes eventual positive distance.",
+      "clause": "finite-matrix-definitions",
+      "conclusion": "The definitions assign the two- and three-qubit spaces, their marginal operations, the normalized identity references, and the half trace norm used in the target.",
+      "definitions": "Reduced states are partial traces after the indicated tensor reindexing. Scaled identities and the trace norm use the corresponding finite complex matrix spaces.",
+      "dependencies": "The definitions use finite matrix sums, row and column reindexing, identity matrices, matrix adjoint and multiplication, and continuous functional calculus for the square root.",
+      "hypotheses": "Density matrices in the statement are positive definite and trace one. All subsystem reductions and reference matrices are then positive definite and normalized.",
+      "nonvacuity": "Fin 2 gives two basis vectors per factor, hence dimensions four for every two-factor reduction and eight for the joint matrix.",
+      "quantifiers": "Each of the three factors has the same local dimension two. The finite partial trace sums run over each basis index of the factor being discarded.",
+      "scope_and_credit": "These are the finite-dimensional matrix conventions specialized to the three-qubit setting in #32416 and the ordered tripartite definitions in equation (357).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All four relative entropy references encountered on the witnesses stay positive definite. At t = 1 the definitions still use the forward ordering.",
+      "clause": "ordered-forward-deficits",
+      "conclusion": "The expression ccrOneSidedCMI agrees with row one of (357). Choosing ccrMarginalC of its own input gives the second row exactly.",
+      "definitions": "The first relative entropy compares ABC with AB tensor the C reference. The second compares BC with B tensor the same reference and is subtracted.",
+      "dependencies": "The formula uses AB, BC, B and C partial traces and ordered Kronecker products. Both arguments of each ccrGeodesicRelativeEntropy occur in the order written in (357).",
+      "hypotheses": "Paper equation (357) assumes an invertible joint state and a faithful normalized one-sided reference. The target witnesses and the I_C/2 reference meet these conditions.",
+      "nonvacuity": "The fixed reference is a normalized faithful qubit state. Each actual C reduction of a faithful joint state is also faithful and normalized.",
+      "quantifiers": "The formulas take a joint input state and a real parameter. The one-sided formula also takes a C reference, and the two-sided one picks it from its joint input.",
+      "scope_and_credit": "The first two rows of Capel and Costa Rico’s equation (357) are the cited definitions. Its third row reverses the relative entropy arguments and belongs to the separate reverse question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 1 the left power on the faithful state is the identity, giving the Belavkin–Staszewski endpoint. The target requires no extension of the definitions to singular states.",
+      "clause": "geodesic-relative-entropy",
+      "conclusion": "The matrix-unit representation gives the Hilbert–Schmidt operator. The real part of the conjugate dot product of the weighted vector with its image gives the entropy.",
+      "definitions": "Equation (52) sends X to ρ^(1−t) X times the sandwich of ρ^t by σ^(−1/2). Equations (59) and (63) apply x log x in the σ^(1/2) Hilbert–Schmidt quadratic form.",
+      "dependencies": "ccrGeodesicModular stores the image of each matrix unit as a column, ccrWeightedVector stores σ^(1/2), and the generator is z * Real.log z.",
+      "hypotheses": "The joint, marginal and product reference matrices used by the deficits are faithful density matrices of the appropriate sizes. Thus the spectral powers and inverse square roots have the paper’s domain.",
+      "nonvacuity": "The input and reference matrix spaces are finite, and faithfulness yields positive spectra for the functional calculus within the target domain.",
+      "quantifiers": "Equations (52) and (59) apply to finite inputs ρ and σ in the faithful domain, using the selected t of the CMI and all matrix units of their common matrix space.",
+      "scope_and_credit": "The modular action, quadratic form, and entropy generator are Capel and Costa Rico’s equations (52), (59), and (63). This clause identifies the quantities used in the registered strengthening.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "447675b7cfcf6635135766e2e685ff2f7004454311b08123b4de2d978219e5fc",
+  "repository": "lean4human/L4H-20261210-092324-00DA-forward-geodesic-cmi-matched-marginals",
+  "reviewer_operation": "site-review-39tLDKfE20JPDwfSijGwwovxFJxvVWnN7jER1XFk3l8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript’s statement and assumptions account for the full #32416 claim. The excerpts cover the common faithful normalized sequence and finite matrix conventions, the matched AB and fixed B, AC and BC margins, the positive-side trace-distance limit, the fixed positive parameter range, both signed limits and both forward definitions, and the geodesic functional calculus. The paper’s §12.1 item 6 supplies the motivation and its equations (52), (59), (63), and (357) fix the definitions. The fixed upstream theorem has the same existential and universal quantifier order and covers both limits.",
+  "source_digest": "e0ae01f46faf62d2419ead6b9f6aa0b27aaf11364dca02f606f4561bca208f5b",
+  "target_id": "proposition"
+}
