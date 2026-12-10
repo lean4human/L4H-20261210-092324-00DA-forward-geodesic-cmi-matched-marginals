@@ -24,6 +24,30 @@
           "value": "即使每对态的所有两体边缘态完全一致，迹距离趋于零时仍可保留正向条件互信息差。同一个序列适用于所有正插值参数，包括 Belavkin–Staszewski 端点。"
         }
       },
+      "review": {
+        "boundary_cases": "The right-side limit at distance zero permits finitely many zero distances. The target includes the positive endpoint t = 1 and starts strictly above the Umegaki endpoint t = 0. The shared AB marginal is allowed to vary with the index.",
+        "correspondence": {
+          "conclusion": "For every fixed real 0 < t ≤ 1, the signed R minus S difference for each of the two forward orientations tends to the natural logarithm of two.",
+          "correspondence": "The existential witnesses and per-index conjunctions in wishpool_target_prop implement the statement. The distance uses a right-limit filter, followed by the universal parameter and the two ordinary signed limit conjuncts.",
+          "definitions": "Equations (52), (59) and (63) define the action and entropy in a matrix-unit Hilbert–Schmidt basis. The first two rows of (357) give the forward deficits, and the state reductions and distance use finite matrix conventions.",
+          "hypotheses": "A single pair of sequences consists of faithful normalized three-qubit states. At each index AB agrees within the pair and B, AC and BC equal their prescribed normalized identities. The distances tend to zero through strictly positive values eventually.",
+          "reviewer": "site-review-39tLDKfE20JPDwfSijGwwovxFJxvVWnN7jER1XFk3l8",
+          "scope": "The target records #32416 as a stronger forward statement motivated by §12.1 item 6. The paper’s fixed-B obstruction follows by adjoining an independent B to the faithful pairs of Theorem 10.16, with Proposition 4.3 and the definitions of (357). In that reduction AC may vary.",
+          "source_statement": "The frozen README gives the matched-marginal strengthening in the pinned #32416 registration. The first clause of paper §12.1 item 6 states the motivating fixed-conditioning-marginal continuity question."
+        },
+        "dependencies": "The frozen target imports Mathlib and spells out all subsystem reductions, scaled identities, half trace norm, and geodesic entropy. The separate proof imports the fixed common-sequence module and projects its proof fields.",
+        "domains": "The tensor order is ((A,B),C), each factor is Fin 2 over the complex numbers, the index is natural, and the interpolation parameter is real. Faithful marginals and tensor product references give the domains of the spectral formulas.",
+        "evidence": {
+          "audit_sha256": "cc2e4660d7e4c832fa157539081904d9108be2b65f6d0f04091dbd0c13ebcd0c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "447675b7cfcf6635135766e2e685ff2f7004454311b08123b4de2d978219e5fc"
+        },
+        "nonvacuity": "The fixed upstream result constructs both sequences of full-rank normalized states, with positive distance eventually and a limit on each forward orientation at every parameter in the stated nonempty interval.",
+        "preparer": "site-publication-7ab04ff3d558e5d69b7e07bfa65c5b3f6bf9ccdd",
+        "reviewer": "site-review-39tLDKfE20JPDwfSijGwwovxFJxvVWnN7jER1XFk3l8",
+        "source_sha256": "e0ae01f46faf62d2419ead6b9f6aa0b27aaf11364dca02f606f4561bca208f5b",
+        "target_digest": "91ac1f048d499ae0ab4ed9e0ca6039088586cbe0bdb250d00b7e951db68023b7"
+      },
       "source": {
         "authors": [
           "Ángela Capel",
@@ -35,7 +59,7 @@
         "revision": "7ab04ff3d558e5d69b7e07bfa65c5b3f6bf9ccdd",
         "sha256": "e0ae01f46faf62d2419ead6b9f6aa0b27aaf11364dca02f606f4561bca208f5b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "91ac1f048d499ae0ab4ed9e0ca6039088586cbe0bdb250d00b7e951db68023b7"
     }
   }

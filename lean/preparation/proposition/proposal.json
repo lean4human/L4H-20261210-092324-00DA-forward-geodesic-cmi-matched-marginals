@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Show that there is a single sequence $(R_n,S_n)_{n\\in\\mathbb N}$ of pairs of faithful three-qubit density states on $ABC$ with the following properties.",
+      "id": "faithful-sequence",
+      "lean_fragment": "  ∃ R S : ℕ → Matrix CCRThreeQubits CCRThreeQubits ℂ,\n    (∀ n, (R n).PosDef ∧ (S n).PosDef) ∧\n    (∀ n, (R n).trace = 1 ∧ (S n).trace = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $n$, the $AB$ marginals agree within the pair, both $B$ marginals are $I_B/2$, and both states have $AC$ marginal $I_{AC}/4$ and $BC$ marginal $I_{BC}/4$. The common $AB$ marginal may vary with $n$.",
+      "id": "matched-and-fixed-marginals",
+      "lean_fragment": "    (∀ n, ccrMarginalAB (R n) = ccrMarginalAB (S n)) ∧\n    (∀ n,\n      ccrMarginalB (R n) = ccrMixedBit ∧ ccrMarginalB (S n) = ccrMixedBit ∧\n      ccrMarginalAC (R n) = ccrMixedPair ∧ ccrMarginalAC (S n) = ccrMixedPair ∧\n      ccrMarginalBC (R n) = ccrMixedPair ∧ ccrMarginalBC (S n) = ccrMixedPair) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The trace distances $T(R_n,S_n)=\\tfrac12\\|R_n-S_n\\|_1$ tend to zero from above, meaning that they tend to zero and are eventually strictly positive.",
+      "id": "trace-distance",
+      "lean_fragment": "    Tendsto (fun n => ccrTraceDistance (R n) (S n)) atTop (𝓝[>] (0 : ℝ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every fixed $t\\in(0,1]$, the same sequence satisfies\n$$\nI^{\\mathrm{os}}_{t,I_C/2}(R_n)-I^{\\mathrm{os}}_{t,I_C/2}(S_n)\\longrightarrow \\log 2,\\qquad\nI^{\\mathrm{ts}}_t(R_n)-I^{\\mathrm{ts}}_t(S_n)\\longrightarrow \\log 2.\n$$\nThe one-sided expression uses the fixed reference $I_C/2$. The two-sided expression uses the actual $C$ marginal of its own input.",
+      "id": "common-parameter-and-gaps",
+      "lean_fragment": "    ∀ t : ℝ, 0 < t → t ≤ 1 →\n      Tendsto (fun n => ccrOneSidedCMI t ccrMixedBit (R n) -\n        ccrOneSidedCMI t ccrMixedBit (S n)) atTop (𝓝 (Real.log 2)) ∧\n      Tendsto (fun n => ccrTwoSidedCMI t (R n) -\n        ccrTwoSidedCMI t (S n)) atTop (𝓝 (Real.log 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each local Hilbert space is $\\mathbb C^2$. A faithful density state is positive definite and has trace one. Reduced states are partial traces, $I_X$ denotes the identity on subsystem $X$, and $\\|\\cdot\\|_1$ is the trace norm.",
+      "id": "finite-matrix-definitions",
+      "lean_fragment": "abbrev CCRQubit := Fin 2\nabbrev CCRTwoQubits := CCRQubit × CCRQubit\nabbrev CCRThreeQubits := CCRTwoQubits × CCRQubit\n\nnoncomputable def ccrPartialTraceLeft {A B : Type*} [Fintype A]\n    (joint : Matrix (A × B) (A × B) ℂ) : Matrix B B ℂ :=\n  fun b d => ∑ a, joint (a, b) (a, d)\n\nnoncomputable def ccrPartialTraceRight {A B : Type*} [Fintype B]\n    (joint : Matrix (A × B) (A × B) ℂ) : Matrix A A ℂ :=\n  fun a c => ∑ b, joint (a, b) (c, b)\n\nnoncomputable def ccrMarginalAB (ρ : Matrix CCRThreeQubits CCRThreeQubits ℂ) :\n    Matrix CCRTwoQubits CCRTwoQubits ℂ :=\n  ccrPartialTraceRight ρ\n\nprivate def ccrReorderAC (i : CCRTwoQubits × CCRQubit) : CCRThreeQubits :=\n  ((i.1.1, i.2), i.1.2)\n\nnoncomputable def ccrMarginalAC (ρ : Matrix CCRThreeQubits CCRThreeQubits ℂ) :\n    Matrix CCRTwoQubits CCRTwoQubits ℂ :=\n  ccrPartialTraceRight (ρ.submatrix ccrReorderAC ccrReorderAC)\n\nnoncomputable def ccrMarginalBC (ρ : Matrix CCRThreeQubits CCRThreeQubits ℂ) :\n    Matrix CCRTwoQubits CCRTwoQubits ℂ :=\n  ccrPartialTraceLeft (ρ.submatrix (Equiv.prodAssoc CCRQubit CCRQubit CCRQubit).symm\n    (Equiv.prodAssoc CCRQubit CCRQubit CCRQubit).symm)\n\nnoncomputable def ccrMarginalB (ρ : Matrix CCRThreeQubits CCRThreeQubits ℂ) :\n    Matrix CCRQubit CCRQubit ℂ :=\n  ccrPartialTraceLeft (ccrMarginalAB ρ)\n\nnoncomputable def ccrMarginalC (ρ : Matrix CCRThreeQubits CCRThreeQubits ℂ) :\n    Matrix CCRQubit CCRQubit ℂ :=\n  ccrPartialTraceLeft (ccrMarginalBC ρ)\n\nnoncomputable def ccrMixedBit : Matrix CCRQubit CCRQubit ℂ := (1 / 2 : ℝ) • 1\nnoncomputable def ccrMixedPair : Matrix CCRTwoQubits CCRTwoQubits ℂ := (1 / 4 : ℝ) • 1\n\nnoncomputable def ccrTraceDistance (ρ σ : Matrix CCRThreeQubits CCRThreeQubits ℂ) : ℝ :=\n  let Δ := ρ - σ\n  RCLike.re (CFC.sqrt (Δᴴ * Δ)).trace / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nI^{\\mathrm{os}}_{t,\\tau_C}(\\rho)\n=D^t(\\rho_{ABC}\\Vert \\rho_{AB}\\otimes\\tau_C)\n-D^t(\\rho_{BC}\\Vert\\rho_B\\otimes\\tau_C),\\qquad\nI^{\\mathrm{ts}}_t(\\rho)=I^{\\mathrm{os}}_{t,\\rho_C}(\\rho).\n$$",
+      "id": "ordered-forward-deficits",
+      "lean_fragment": "noncomputable def ccrOneSidedCMI (t : ℝ) (τ : Matrix CCRQubit CCRQubit ℂ)\n    (ρ : Matrix CCRThreeQubits CCRThreeQubits ℂ) : ℝ :=\n  ccrGeodesicRelativeEntropy t ρ (ccrMarginalAB ρ ⊗ₖ τ) -\n    ccrGeodesicRelativeEntropy t (ccrMarginalBC ρ) (ccrMarginalB ρ ⊗ₖ τ)\n\nnoncomputable def ccrTwoSidedCMI (t : ℝ) (ρ : Matrix CCRThreeQubits CCRThreeQubits ℂ) : ℝ :=\n  ccrOneSidedCMI t (ccrMarginalC ρ) ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $D^t$ is the geodesic relative entropy of Definition 3.3, obtained with $f(x)=x\\log x$ in equation (59) using the Hilbert–Schmidt operator in equation (52). The logarithm is natural.",
+      "id": "geodesic-relative-entropy",
+      "lean_fragment": "noncomputable def ccrGeodesicAction {n : Type*} [Fintype n] [DecidableEq n]\n    (t : ℝ) (ρ σ X : Matrix n n ℂ) : Matrix n n ℂ :=\n  cfc (fun z : ℝ => z ^ (1 - t)) ρ * X *\n    (cfc (fun z : ℝ => (Real.sqrt z)⁻¹) σ *\n      cfc (fun z : ℝ => z ^ t) ρ * cfc (fun z : ℝ => (Real.sqrt z)⁻¹) σ)\n\nnoncomputable def ccrGeodesicModular {n : Type*} [Fintype n] [DecidableEq n]\n    (t : ℝ) (ρ σ : Matrix n n ℂ) : Matrix (n × n) (n × n) ℂ :=\n  fun i j => ccrGeodesicAction t ρ σ (Matrix.single j.1 j.2 1) i.1 i.2\n\nnoncomputable def ccrWeightedVector {n : Type*} [Fintype n] [DecidableEq n]\n    (σ : Matrix n n ℂ) (i : n × n) : ℂ :=\n  cfc Real.sqrt σ i.1 i.2\n\n-- Equations (59) and (63) in the orthonormal matrix-unit basis.\nnoncomputable def ccrGeodesicRelativeEntropy {n : Type*} [Fintype n] [DecidableEq n]\n    (t : ℝ) (ρ σ : Matrix n n ℂ) : ℝ :=\n  (star (ccrWeightedVector σ) ⬝ᵥ\n    (cfc (fun z : ℝ => z * Real.log z) (ccrGeodesicModular t ρ σ) *ᵥ ccrWeightedVector σ)).re",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7ab04ff3d558e5d69b7e07bfa65c5b3f6bf9ccdd",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes one sequence of three-qubit pairs, with all two-body marginals matching within each pair, and both signed forward gaps tending to log 2 for every fixed positive parameter through t = 1.",
+      "credit": "Capel and Costa Rico supply the motivating question and divergence definitions. Their Theorem 10.16 and Proposition 4.3 give the fixed-B obstruction by adjoining an independent B. TrureTuring #32416 registers the matched-marginal strengthening, which the pinned common-sequence theorem proves.",
+      "motivation": "Capel and Costa Rico ask whether fixing the conditioning marginal restores forward t-CMI continuity. Registration #32416 asks how much local agreement can coexist with a persistent forward gap at vanishing trace distance.",
+      "statement": "Show that there is a single sequence $(R_n,S_n)_{n\\in\\mathbb N}$ of pairs of faithful three-qubit density states on $ABC$ with the following properties. For every $n$, the $AB$ marginals agree within the pair, both $B$ marginals are $I_B/2$, and both states have $AC$ marginal $I_{AC}/4$ and $BC$ marginal $I_{BC}/4$. The common $AB$ marginal may vary with $n$. The trace distances $T(R_n,S_n)=\\tfrac12\\|R_n-S_n\\|_1$ tend to zero from above, meaning that they tend to zero and are eventually strictly positive.\n\nFor every fixed $t\\in(0,1]$, the same sequence satisfies\n$$\nI^{\\mathrm{os}}_{t,I_C/2}(R_n)-I^{\\mathrm{os}}_{t,I_C/2}(S_n)\\longrightarrow \\log 2,\\qquad\nI^{\\mathrm{ts}}_t(R_n)-I^{\\mathrm{ts}}_t(S_n)\\longrightarrow \\log 2.\n$$\nThe one-sided expression uses the fixed reference $I_C/2$. The two-sided expression uses the actual $C$ marginal of its own input.",
+      "title": "Forward geodesic conditional mutual information with matching two-body marginals"
+    },
+    "zh": {
+      "contribution": "目标选定同一个三量子比特态对序列。每对的两体边缘态全部匹配，在每个固定正插值参数下，两个正向有符号差值均趋于自然对数 log 2，并涵盖参数等于一的端点。",
+      "credit": "Capel 与 Costa Rico 提出固定条件边缘态的原问并定义测地散度。其定理 10.16 与命题 4.3 通过添入独立的 B 可推出固定 B 的不连续性。TrureTuring #32416 登记匹配边缘态强化命题，固定版本的共同序列定理证明该命题。",
+      "motivation": "Capel 与 Costa Rico 问固定条件边缘态能否恢复正向条件互信息的连续性。TrureTuring #32416 进一步问，在迹距离趋于零而正向差值保留时，局部边缘态可以匹配到什么程度。",
+      "statement": "证明存在同一个三量子比特态对序列 $(R_n,S_n)_{n\\in\\mathbb N}$，其中各态都是 $ABC$ 上的忠实密度态。对每个 $n$，两态的 $AB$ 边缘态相同，$B$ 边缘态均为 $I_B/2$，$AC$ 边缘态均为 $I_{AC}/4$，$BC$ 边缘态均为 $I_{BC}/4$。共同的 $AB$ 边缘态可随 $n$ 变化。迹距离 $T(R_n,S_n)=\\tfrac12\\|R_n-S_n\\|_1$ 从正侧趋于零，即趋于零且从某项起严格为正。\n\n对每个固定的 $t\\in(0,1]$，同一个序列满足\n$$\nI^{\\mathrm{os}}_{t,I_C/2}(R_n)-I^{\\mathrm{os}}_{t,I_C/2}(S_n)\\longrightarrow \\log 2,\\qquad\nI^{\\mathrm{ts}}_t(R_n)-I^{\\mathrm{ts}}_t(S_n)\\longrightarrow \\log 2.\n$$\n单侧量使用固定参考态 $I_C/2$。双侧量对每个输入使用该输入自身的 $C$ 边缘态。",
+      "title": "两体边缘态匹配时的正向测地条件互信息"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-092324-00DA-forward-geodesic-cmi-matched-marginals",
+  "review_scope": {
+    "boundary_cases": "The right-side limit at distance zero permits finitely many zero distances. The target includes the positive endpoint t = 1 and starts strictly above the Umegaki endpoint t = 0. The shared AB marginal is allowed to vary with the index.",
+    "correspondence": {
+      "conclusion": "For every fixed real 0 < t ≤ 1, the signed R minus S difference for each of the two forward orientations tends to the natural logarithm of two.",
+      "correspondence": "The existential witnesses and per-index conjunctions in wishpool_target_prop implement the statement. The distance uses a right-limit filter, followed by the universal parameter and the two ordinary signed limit conjuncts.",
+      "definitions": "Equations (52), (59) and (63) define the action and entropy in a matrix-unit Hilbert–Schmidt basis. The first two rows of (357) give the forward deficits, and the state reductions and distance use finite matrix conventions.",
+      "hypotheses": "A single pair of sequences consists of faithful normalized three-qubit states. At each index AB agrees within the pair and B, AC and BC equal their prescribed normalized identities. The distances tend to zero through strictly positive values eventually.",
+      "reviewer": "site-review-39tLDKfE20JPDwfSijGwwovxFJxvVWnN7jER1XFk3l8",
+      "scope": "The target records #32416 as a stronger forward statement motivated by §12.1 item 6. The paper’s fixed-B obstruction follows by adjoining an independent B to the faithful pairs of Theorem 10.16, with Proposition 4.3 and the definitions of (357). In that reduction AC may vary.",
+      "source_statement": "The frozen README gives the matched-marginal strengthening in the pinned #32416 registration. The first clause of paper §12.1 item 6 states the motivating fixed-conditioning-marginal continuity question."
+    },
+    "dependencies": "The frozen target imports Mathlib and spells out all subsystem reductions, scaled identities, half trace norm, and geodesic entropy. The separate proof imports the fixed common-sequence module and projects its proof fields.",
+    "domains": "The tensor order is ((A,B),C), each factor is Fin 2 over the complex numbers, the index is natural, and the interpolation parameter is real. Faithful marginals and tensor product references give the domains of the spectral formulas.",
+    "nonvacuity": "The fixed upstream result constructs both sequences of full-rank normalized states, with positive distance eventually and a limit on each forward orientation at every parameter in the stated nonempty interval.",
+    "preparer": "site-publication-7ab04ff3d558e5d69b7e07bfa65c5b3f6bf9ccdd",
+    "reviewer": "site-review-39tLDKfE20JPDwfSijGwwovxFJxvVWnN7jER1XFk3l8",
+    "source_sha256": "e0ae01f46faf62d2419ead6b9f6aa0b27aaf11364dca02f606f4561bca208f5b",
+    "target_digest": "91ac1f048d499ae0ab4ed9e0ca6039088586cbe0bdb250d00b7e951db68023b7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ángela Capel",
+      "Pablo Costa Rico"
+    ],
+    "locator": "§12.1, Open problems item 6 (first clause), p. 110, asks whether fixing the conditioning marginal restores continuity for some positive t. TrureTuring #32416 specifies this entry’s stronger matched-marginal target.",
+    "path": "README.md",
+    "prior_credit": "Capel and Costa Rico pose the fixed-conditioning-marginal question. Their Theorem 10.16 together with Proposition 4.3(iii) already implies that fixing B does not restore a uniform trace-distance modulus for either forward orientation at any fixed positive t. Issue #32416 registers the stronger matched-marginal question. The cited TrureTuring theorem proves that stronger statement with one sequence for both orientations and every fixed positive t.",
+    "revision": "7ab04ff3d558e5d69b7e07bfa65c5b3f6bf9ccdd",
+    "sha256": "e0ae01f46faf62d2419ead6b9f6aa0b27aaf11364dca02f606f4561bca208f5b"
+  },
+  "source_digest": "e0ae01f46faf62d2419ead6b9f6aa0b27aaf11364dca02f606f4561bca208f5b",
+  "sources": {
+    "README.md": {
+      "sha256": "e0ae01f46faf62d2419ead6b9f6aa0b27aaf11364dca02f606f4561bca208f5b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix Filter\nopen scoped BigOperators ComplexOrder Kronecker Matrix MatrixOrder Topology\n\nabbrev CCRQubit := Fin 2\nabbrev CCRTwoQubits := CCRQubit × CCRQubit\nabbrev CCRThreeQubits := CCRTwoQubits × CCRQubit\n\nnoncomputable def ccrPartialTraceLeft {A B : Type*} [Fintype A]\n    (joint : Matrix (A × B) (A × B) ℂ) : Matrix B B ℂ :=\n  fun b d => ∑ a, joint (a, b) (a, d)\n\nnoncomputable def ccrPartialTraceRight {A B : Type*} [Fintype B]\n    (joint : Matrix (A × B) (A × B) ℂ) : Matrix A A ℂ :=\n  fun a c => ∑ b, joint (a, b) (c, b)\n\nnoncomputable def ccrMarginalAB (ρ : Matrix CCRThreeQubits CCRThreeQubits ℂ) :\n    Matrix CCRTwoQubits CCRTwoQubits ℂ :=\n  ccrPartialTraceRight ρ\n\nprivate def ccrReorderAC (i : CCRTwoQubits × CCRQubit) : CCRThreeQubits :=\n  ((i.1.1, i.2), i.1.2)\n\nnoncomputable def ccrMarginalAC (ρ : Matrix CCRThreeQubits CCRThreeQubits ℂ) :\n    Matrix CCRTwoQubits CCRTwoQubits ℂ :=\n  ccrPartialTraceRight (ρ.submatrix ccrReorderAC ccrReorderAC)\n\nnoncomputable def ccrMarginalBC (ρ : Matrix CCRThreeQubits CCRThreeQubits ℂ) :\n    Matrix CCRTwoQubits CCRTwoQubits ℂ :=\n  ccrPartialTraceLeft (ρ.submatrix (Equiv.prodAssoc CCRQubit CCRQubit CCRQubit).symm\n    (Equiv.prodAssoc CCRQubit CCRQubit CCRQubit).symm)\n\nnoncomputable def ccrMarginalB (ρ : Matrix CCRThreeQubits CCRThreeQubits ℂ) :\n    Matrix CCRQubit CCRQubit ℂ :=\n  ccrPartialTraceLeft (ccrMarginalAB ρ)\n\nnoncomputable def ccrMarginalC (ρ : Matrix CCRThreeQubits CCRThreeQubits ℂ) :\n    Matrix CCRQubit CCRQubit ℂ :=\n  ccrPartialTraceLeft (ccrMarginalBC ρ)\n\nnoncomputable def ccrMixedBit : Matrix CCRQubit CCRQubit ℂ := (1 / 2 : ℝ) • 1\nnoncomputable def ccrMixedPair : Matrix CCRTwoQubits CCRTwoQubits ℂ := (1 / 4 : ℝ) • 1\n\nnoncomputable def ccrTraceDistance (ρ σ : Matrix CCRThreeQubits CCRThreeQubits ℂ) : ℝ :=\n  let Δ := ρ - σ\n  RCLike.re (CFC.sqrt (Δᴴ * Δ)).trace / 2\n\nopen scoped CStarAlgebra Matrix.Norms.L2Operator\n\n-- The Hilbert–Schmidt action in equation (52).\nnoncomputable def ccrGeodesicAction {n : Type*} [Fintype n] [DecidableEq n]\n    (t : ℝ) (ρ σ X : Matrix n n ℂ) : Matrix n n ℂ :=\n  cfc (fun z : ℝ => z ^ (1 - t)) ρ * X *\n    (cfc (fun z : ℝ => (Real.sqrt z)⁻¹) σ *\n      cfc (fun z : ℝ => z ^ t) ρ * cfc (fun z : ℝ => (Real.sqrt z)⁻¹) σ)\n\nnoncomputable def ccrGeodesicModular {n : Type*} [Fintype n] [DecidableEq n]\n    (t : ℝ) (ρ σ : Matrix n n ℂ) : Matrix (n × n) (n × n) ℂ :=\n  fun i j => ccrGeodesicAction t ρ σ (Matrix.single j.1 j.2 1) i.1 i.2\n\nnoncomputable def ccrWeightedVector {n : Type*} [Fintype n] [DecidableEq n]\n    (σ : Matrix n n ℂ) (i : n × n) : ℂ :=\n  cfc Real.sqrt σ i.1 i.2\n\n-- Equations (59) and (63) in the orthonormal matrix-unit basis.\nnoncomputable def ccrGeodesicRelativeEntropy {n : Type*} [Fintype n] [DecidableEq n]\n    (t : ℝ) (ρ σ : Matrix n n ℂ) : ℝ :=\n  (star (ccrWeightedVector σ) ⬝ᵥ\n    (cfc (fun z : ℝ => z * Real.log z) (ccrGeodesicModular t ρ σ) *ᵥ ccrWeightedVector σ)).re\n\nnoncomputable def ccrOneSidedCMI (t : ℝ) (τ : Matrix CCRQubit CCRQubit ℂ)\n    (ρ : Matrix CCRThreeQubits CCRThreeQubits ℂ) : ℝ :=\n  ccrGeodesicRelativeEntropy t ρ (ccrMarginalAB ρ ⊗ₖ τ) -\n    ccrGeodesicRelativeEntropy t (ccrMarginalBC ρ) (ccrMarginalB ρ ⊗ₖ τ)\n\nnoncomputable def ccrTwoSidedCMI (t : ℝ) (ρ : Matrix CCRThreeQubits CCRThreeQubits ℂ) : ℝ :=\n  ccrOneSidedCMI t (ccrMarginalC ρ) ρ\n\ndef wishpool_target_prop : Prop :=\n  ∃ R S : ℕ → Matrix CCRThreeQubits CCRThreeQubits ℂ,\n    (∀ n, (R n).PosDef ∧ (S n).PosDef) ∧\n    (∀ n, (R n).trace = 1 ∧ (S n).trace = 1) ∧\n    (∀ n, ccrMarginalAB (R n) = ccrMarginalAB (S n)) ∧\n    (∀ n,\n      ccrMarginalB (R n) = ccrMixedBit ∧ ccrMarginalB (S n) = ccrMixedBit ∧\n      ccrMarginalAC (R n) = ccrMixedPair ∧ ccrMarginalAC (S n) = ccrMixedPair ∧\n      ccrMarginalBC (R n) = ccrMixedPair ∧ ccrMarginalBC (S n) = ccrMixedPair) ∧\n    Tendsto (fun n => ccrTraceDistance (R n) (S n)) atTop (𝓝[>] (0 : ℝ)) ∧\n    ∀ t : ℝ, 0 < t → t ≤ 1 →\n      Tendsto (fun n => ccrOneSidedCMI t ccrMixedBit (R n) -\n        ccrOneSidedCMI t ccrMixedBit (S n)) atTop (𝓝 (Real.log 2)) ∧\n      Tendsto (fun n => ccrTwoSidedCMI t (R n) -\n        ccrTwoSidedCMI t (S n)) atTop (𝓝 (Real.log 2))\n",
+    "state": "preparing",
+    "target_digest": "91ac1f048d499ae0ab4ed9e0ca6039088586cbe0bdb250d00b7e951db68023b7"
+  },
+  "target_id": "proposition"
+}
